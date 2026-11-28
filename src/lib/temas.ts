@@ -21,6 +21,10 @@ export function temaValido(v: unknown): v is TemaId {
 
 /**
  * Script que roda antes da pintura para não piscar o tema errado.
- * Ordem: ?tema= na URL (para mandar o link de um tema), escolha do visitante, padrão do Creator Hub, Noir.
+ * Ordem: ?tema= na URL (prévia por link), escolha do visitante (só com o botão Temas ligado),
+ * padrão do Creator Hub, padrão do código. Config salva de versão antiga é ignorada.
  */
-export const SCRIPT_TEMA = `(function(){try{var ids=${JSON.stringify(TEMAS.map((t) => t.id))};var q=new URLSearchParams(location.search).get('tema');if(q&&ids.indexOf(q)>-1){localStorage.setItem('${CHAVE_TEMA}',q);}var t=localStorage.getItem('${CHAVE_TEMA}');if(!t||ids.indexOf(t)<0){var c=JSON.parse(localStorage.getItem('fph.config.v1')||'null');t=c&&c.site&&c.site.tema;}if(!t||ids.indexOf(t)<0)t='noir';document.documentElement.setAttribute('data-tema',t);}catch(e){document.documentElement.setAttribute('data-tema','noir');}})();`;
+export function montarScriptTema(padrao: TemaId, seletorPadrao: boolean, versao: number): string {
+  const ids = JSON.stringify(TEMAS.map((t) => t.id));
+  return `(function(){var p='${padrao}';try{var ids=${ids};var ok=function(v){return typeof v==='string'&&ids.indexOf(v)>-1};var c=JSON.parse(localStorage.getItem('fph.config.v1')||'null');var s=c&&c.versao===${versao}&&c.site?c.site:null;if(s&&ok(s.tema))p=s.tema;var sel=s&&typeof s.seletorTema==='boolean'?s.seletorTema:${seletorPadrao};var t=null;var q=new URLSearchParams(location.search).get('tema');if(ok(q)){t=q;if(sel)localStorage.setItem('${CHAVE_TEMA}',q);}else if(sel){t=localStorage.getItem('${CHAVE_TEMA}');}if(!ok(t))t=p;document.documentElement.setAttribute('data-tema',t);}catch(e){document.documentElement.setAttribute('data-tema',p);}})();`;
+}

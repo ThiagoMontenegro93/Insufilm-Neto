@@ -24,8 +24,10 @@ export function AplicarTema() {
   const { config, pronto } = usePlataforma();
   useEffect(() => {
     if (!pronto) return;
-    aplicar(lerEscolha() ?? config.site.tema);
-  }, [config.site.tema, pronto]);
+    // ?tema= no link continua servindo de prévia; com o botão Temas desligado, todo mundo vê o padrão
+    const previa = new URLSearchParams(location.search).get("tema");
+    aplicar(temaValido(previa) ? previa : (config.site.seletorTema && lerEscolha()) || config.site.tema);
+  }, [config.site.tema, config.site.seletorTema, pronto]);
   return null;
 }
 
