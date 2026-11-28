@@ -4,7 +4,7 @@
  */
 export const TEMAS = [
   { id: "noir", nome: "Aplik Noir", descricao: "Preto com vermelho e brilho, como nas artes", modo: "escuro", amostra: ["#0a0a0b", "#141417", "#ee2028"] },
-  { id: "claro", nome: "Claro", descricao: "Branco gelo, letras pretas e vermelho da marca", modo: "claro", amostra: ["#f6f7f9", "#ffffff", "#d60812"] },
+  { id: "claro", nome: "Claro", descricao: "Branco, azul-marinho e vermelho, como na arte residencial", modo: "claro", amostra: ["#ffffff", "#10215c", "#d60812"] },
   { id: "metalizado", nome: "Metalizado", descricao: "Aço escovado prateado com cartões cromados", modo: "claro", amostra: ["#b9bdc3", "#e9eaed", "#c80610"] },
   { id: "carbono", nome: "Carbono", descricao: "Fibra de carbono com neon vermelho", modo: "escuro", amostra: ["#0c0c0d", "#2a2a2e", "#ff2434"] },
   { id: "vidro", nome: "Vidro", descricao: "Gradiente vinho com cartões de vidro fosco", modo: "escuro", amostra: ["#09060a", "#5a1424", "#ff4050"] },

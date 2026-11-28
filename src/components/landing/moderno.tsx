@@ -34,7 +34,7 @@ export function Diferenciais() {
               <span aria-hidden className="num absolute -right-2 -top-6 font-sans text-[7rem] font-extrabold italic leading-none text-linha/[0.05]">
                 {i + 1}
               </span>
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-b from-[#f0262f] to-[#a3070e] text-white shadow-[0_14px_30px_-14px_rgba(225,9,20,.9)]">
+              <span className="icone-marca grid h-12 w-12 place-items-center rounded-2xl">
                 <d.icone className="h-5 w-5" aria-hidden />
               </span>
               <h3 className="text-[1.15rem] font-extrabold uppercase italic leading-tight text-tx">{d.titulo}</h3>

@@ -98,7 +98,7 @@ export function ConfigProvider({ children }: { children: React.ReactNode }) {
         id: crypto.randomUUID(),
         acao: "CONFIG_PLATAFORMA_ALTERADA",
         descricao,
-        usuario: "super.admin@filmprotect.app",
+        usuario: "super.admin@aplikfilms",
         criadoEm: new Date().toISOString(),
         antes,
         depois,

@@ -187,7 +187,7 @@ export function FaixaBeneficios({ className }: { className?: string }) {
 export function Rodape() {
   const { site } = usePlataforma().config;
   return (
-    <footer className="bg-fundo2 relative overflow-hidden border-t border-ouro/40 pb-seguro lg:pb-0">
+    <footer className="rodape-marca bg-fundo2 relative overflow-hidden border-t border-ouro/40 pb-seguro lg:pb-0">
       <div aria-hidden className="brilho-tema pointer-events-none absolute -bottom-24 -left-24 h-72 w-[46rem] -rotate-12 bg-gradient-to-r from-[#e10914]/45 via-[#e10914]/10 to-transparent blur-3xl" />
       <div aria-hidden className="brilho-tema pointer-events-none absolute -right-20 top-0 h-full w-40 -skew-x-[24deg] bg-gradient-to-b from-[#e10914]/40 to-transparent" />
       <div className="relative mx-auto flex max-w-7xl flex-col gap-10 px-4 py-12 sm:px-6 lg:py-16">

@@ -34,24 +34,42 @@
 }
 
 /* Claro: branco gelo, tipografia preta e vermelho da marca */
+/* Claro (oficial): branco, azul-marinho e vermelho, como na arte residencial da Aplik */
 [data-tema="claro"] {
   color-scheme: light;
   --modo: claro;
-  --fundo: 246 247 249;
+  --fundo: 246 247 250;
   --fundo2: 255 255 255;
   --sup: 255 255 255;
-  --tx: 11 11 13;
-  --tx2: 52 54 60;
-  --tx3: 92 96 104;
-  --tx4: 130 134 142;
-  --linha: 11 11 13;
-  --sombra: 20 24 32;
+  --tx: 14 27 74;
+  --tx2: 38 50 92;
+  --tx3: 80 90 122;
+  --tx4: 118 126 150;
+  --linha: 14 27 74;
+  --sombra: 14 27 74;
+  --marinho: 16 33 92;
   --ouro: 214 8 18;
   --ouro-grad: linear-gradient(180deg, #ff4a52 0%, #d60812 60%, #9e0a0f 100%);
   --brilho: 0.35;
   --textura-fundo: radial-gradient(ellipse 80% 60% at 100% 0%, rgb(214 8 18 / 0.06), transparent 60%);
   --textura-cartao: linear-gradient(180deg, #ffffff, #fafbfc);
-  --borda-cartao: 11 11 13;
+  --borda-cartao: 14 27 74;
+}
+
+/* rodapé da vitrine: no tema claro vira a faixa azul-marinho das artes */
+[data-tema="claro"] .rodape-marca {
+  color-scheme: dark;
+  --fundo2: 16 33 92;
+  --sup: 26 46 116;
+  --tx: 255 255 255;
+  --tx2: 226 231 245;
+  --tx3: 178 188 220;
+  --tx4: 140 152 194;
+  --linha: 255 255 255;
+  --ouro: 255 72 80;
+  --textura-cartao: linear-gradient(180deg, rgb(28 48 118), rgb(20 38 100));
+  --borda-cartao: 255 255 255;
+  color: rgb(var(--tx2));
 }
 
 /* Metalizado: aço escovado prateado, cartões cromados, letras grafite e vermelho */
@@ -221,6 +239,24 @@ body {
   [data-tema="metalizado"] .logo-claro,
   [data-tema="perola"] .logo-claro {
     display: block;
+  }
+  [data-tema="claro"] .rodape-marca .logo-claro {
+    display: none;
+  }
+  [data-tema="claro"] .rodape-marca .logo-escuro {
+    display: block;
+  }
+  /* selo de ícone: vermelho por padrão, círculo azul-marinho no tema claro (como nas artes) */
+  .icone-marca {
+    background-image: linear-gradient(180deg, #f0262f, #a3070e);
+    box-shadow: 0 14px 30px -14px rgba(225, 9, 20, 0.9);
+    color: #fff;
+  }
+  [data-tema="claro"] .icone-marca {
+    background-image: none;
+    background-color: rgb(var(--marinho));
+    box-shadow: 0 14px 30px -14px rgb(var(--marinho) / 0.9);
+    border-radius: 9999px;
   }
   [data-tema] .escuro .logo-claro {
     display: none;

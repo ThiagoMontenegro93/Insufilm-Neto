@@ -259,7 +259,7 @@ export function montarReels(c: PlatformConfig) {
     },
     {
       id: "dashboard",
-      nome: "Dashboard NEXUS",
+      nome: "Painel Aplik Films",
       cena: cenaDashboard([
         { saldo: 0, progresso: 0, status: "CÓDIGO JORG", tom: "#71717a" },
         { saldo: 0, progresso: 20, status: "PENDENTE 20%", tom: "#FACC15" },
