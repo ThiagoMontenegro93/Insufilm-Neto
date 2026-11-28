@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Hero } from "@/components/landing/hero";
 import { ServicosJR } from "@/components/landing/servicos-jr";
+import { CasaResidencial } from "@/components/landing/residencial";
 import { GaleriaArtes } from "@/components/landing/galeria-artes";
 import { TrabalhosRealizados } from "@/components/landing/trabalhos";
 import { BotaoWhatsapp, DestaqueAntivandalismo } from "@/components/landing/antivandalismo";
@@ -17,6 +18,7 @@ export default function Home() {
     <div className="bg-fundo">
       <Hero />
       <ServicosJR />
+      <CasaResidencial />
       <Diferenciais />
       <TrabalhosRealizados />
       <DestaqueAntivandalismo />
