@@ -4,7 +4,10 @@ import "./globals.css";
 import { ConfigProvider } from "@/lib/store";
 import { NavInferior, NavTopo, Rodape } from "@/components/layout/navegacao";
 import { AplicarTema } from "@/components/layout/seletor-tema";
-import { SCRIPT_TEMA } from "@/lib/temas";
+import { montarScriptTema } from "@/lib/temas";
+import { CONFIG_PADRAO } from "@/lib/config";
+
+const SCRIPT_TEMA = montarScriptTema(CONFIG_PADRAO.site.tema, CONFIG_PADRAO.site.seletorTema, CONFIG_PADRAO.versao);
 
 const display = Saira({ subsets: ["latin"], style: ["normal", "italic"], axes: ["wdth"], variable: "--font-display", display: "swap" });
 const corpo = Montserrat({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-corpo", display: "swap" });
@@ -17,7 +20,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#070708",
+  themeColor: "#f6f7f9",
   viewportFit: "cover",
   width: "device-width",
   initialScale: 1,
@@ -25,7 +28,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" data-tema="noir" suppressHydrationWarning className={`${display.variable} ${corpo.variable} ${script.variable} ${mono.variable}`}>
+    <html lang="pt-BR" data-tema={CONFIG_PADRAO.site.tema} suppressHydrationWarning className={`${display.variable} ${corpo.variable} ${script.variable} ${mono.variable}`}>
       <head>
         {/* aplica o tema escolhido antes da primeira pintura */}
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} />

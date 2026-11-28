@@ -1,4 +1,4 @@
-// FilmProtect HUB // NEXUS — modelo de dados
+// Aplik Films — modelo de dados
 // Valores monetários em centavos (Int) para evitar erro de arredondamento.
 
 generator client {

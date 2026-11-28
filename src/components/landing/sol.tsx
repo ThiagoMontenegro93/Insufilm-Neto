@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Baby, Car, Laptop, ShoppingBag, Sun, Thermometer, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Titulo } from "@/components/ui/primitivos";
+import { LinkWhatsapp } from "@/components/ui/link-whatsapp";
 
 /* Escala de índice UV da OMS: faixas e cores oficiais. */
 const ESCALA_UV = [
@@ -121,9 +122,9 @@ export function ProtecaoSolar() {
 
           <div className="flex flex-col gap-3 sm:flex-row">
             <Button asChild tamanho="lg">
-              <Link href="#orcamento">
+              <LinkWhatsapp texto="Olá, Aplik Films! Quero película com proteção UV.">
                 Quero proteção UV <ArrowRight className="h-4 w-4" aria-hidden />
-              </Link>
+              </LinkWhatsapp>
             </Button>
             <Button asChild tamanho="lg" variante="contorno">
               <Link href="/pelicula">Simular preço do carro</Link>

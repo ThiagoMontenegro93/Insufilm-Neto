@@ -1,21 +1,24 @@
-# JR Filmes // NEXUS
+# Aplik Films
 
-**Proteção • Estilo • Sofisticação** · *Seu estilo, nossa expertise.*
+**Soluções em películas e envelopamento** · Proteção • Segurança • Privacidade • Estilo
 
-Site e plataforma de indicação e gestão da JR Filmes: insulfilm automotivo, envelopamento automotivo e de superfícies, películas residenciais e comerciais e revestimentos decorativos. Atendimento **em domicílio** ou **em pontos de instalação**. Interface 100% em português do Brasil, valores em reais (R$).
+WhatsApp (21) 99017-9141 · Instagram [@aplikfilms.oficial](https://www.instagram.com/aplikfilms.oficial/) · aplikfilms.orcamento@outlook.com
+
+Site e plataforma de indicação e gestão da Aplik Films: insulfilm automotivo, envelopamento automotivo e de superfícies, películas residenciais e comerciais e revestimentos decorativos. Atendimento **em domicílio** ou **em pontos de instalação**. Interface 100% em português do Brasil, valores em reais (R$).
 
 ## Identidade visual
 
-- Preto profundo (`#050505`), metal escovado prata (gradiente `--cromo`) e acento dourado (`#D4AF6A`, gradiente `--ouro`).
-- Tipografia: Saira expandida, itálica e extra negrito para títulos e logotipo (`.display`), Montserrat no corpo, Great Vibes só na assinatura "Seu estilo, nossa expertise.", JetBrains Mono para códigos e valores.
-- Logotipo "JR FILMES" desenhado em CSS (texto cromado + corte dourado), sem arquivo de imagem. Para usar o logotipo oficial em vetor, troque o componente `Logo` em `src/components/layout/navegacao.tsx`.
-- Tokens em `tailwind.config.ts` (`ouro`, `prata`; `neon` é um apelido do dourado) e `src/app/globals.css`.
+- Tema oficial: **Claro** (branco gelo, letras pretas e vermelho da marca `#d60812`). Os outros 5 temas (Noir, Metalizado, Carbono, Vidro, Pérola) continuam no código e podem ser ligados em Creator Hub > Site; `?tema=id` no link serve de prévia.
+- Logotipo oficial Aplik Films em `public/img/aplik-logo.webp` (versão para fundo claro em `aplik-logo-claro.webp`), componente `MarcaAplik` em `src/components/layout/navegacao.tsx`.
+- Tipografia: Saira expandida itálica nos títulos, Montserrat no corpo, JetBrains Mono para valores.
+- Cores por tema em `src/app/globals.css` (`[data-tema]`), lista em `src/lib/temas.ts`. O token `ouro` é o vermelho da marca.
+- Todo botão de orçamento abre o WhatsApp comercial (`config.site.whatsappComercial`) com a mensagem pronta, via `src/components/ui/link-whatsapp.tsx`.
 
 ## Status: Etapa 1
 
 | Área | Rota | Estado |
 | --- | --- | --- |
-| Landing (logotipo cromado, faixa de 6 benefícios, 5 serviços em painéis diagonais, atendimento em domicílio ou em ponto de instalação com pedido de orçamento, stories Proteção/Estilo/Sofisticação, sequências antes/depois, comparativo de películas, timeline de indicação, dúvidas frequentes, bottom nav) | `/` | Pronta |
+| Landing (hero com o Neto, 8 serviços em grade, diferenciais, trabalhos realizados, antivandalismo, galeria das artes, proteção UV, atendimento a domicílio com pedido de orçamento, comparativo de películas, indicação, dúvidas, chamada final) | `/` | Pronta |
 | Calculadora película de segurança | `/pelicula` | Pronta |
 | Calculadora envelopamento automotivo | `/envelopamento` | Pronta |
 | Calculadora envelopamento arquitetônico | `/arquitetonico` | Pronta |

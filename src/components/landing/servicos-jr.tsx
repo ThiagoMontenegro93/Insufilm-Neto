@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, Car, Eye, Hammer, Home, MapPin, Refrigerator, Shield, ShieldCheck, Sparkles, Sun, Thermometer, Zap } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Titulo } from "@/components/ui/primitivos";
+import { LinkWhatsapp } from "@/components/ui/link-whatsapp";
 
 type Selo = { icone: LucideIcon; rotulo: string };
 type Amostra = { rotulo: string; fundo: string };
@@ -122,11 +123,27 @@ const SERVICOS: Servico[] = [
     titulo: "Atendimento",
     destaque: "a domicílio",
     texto: "Levamos qualidade, segurança e praticidade até a sua casa, seu veículo ou sua empresa.",
-    href: "/#orcamento",
+    href: "whatsapp",
     foto: "/img/aplik-domicilio.webp",
     alt: "Neto de braços cruzados ao lado da van Aplik Films de atendimento a domicílio",
   },
 ];
+
+/** href "whatsapp" abre a conversa direto; os demais levam à página do serviço. */
+function CartaoLink({ href, texto, className, children }: { href: string; texto: string; className: string; children: React.ReactNode }) {
+  if (href === "whatsapp") {
+    return (
+      <LinkWhatsapp texto={texto} className={className}>
+        {children}
+      </LinkWhatsapp>
+    );
+  }
+  return (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  );
+}
 
 const LAYOUT = [
   "sm:col-span-2",
@@ -153,9 +170,9 @@ export function ServicosJR() {
             titulo={<>Soluções em películas <em>e envelopamento.</em></>}
             descricao="Do carro à geladeira, com o mesmo cuidado. Escolha um serviço para ver detalhes e simular o preço."
           />
-          <Link href="#orcamento" className="inline-flex h-12 w-fit shrink-0 items-center gap-2 rounded-full border border-linha/20 px-6 text-[12px] font-bold uppercase tracking-[0.12em] text-tx transition-colors hover:border-ouro/60 hover:text-ouro">
+          <LinkWhatsapp texto="Olá, Aplik Films! Quero montar um orçamento." className="inline-flex h-12 w-fit shrink-0 items-center gap-2 rounded-full border border-linha/20 px-6 text-[12px] font-bold uppercase tracking-[0.12em] text-tx transition-colors hover:border-ouro/60 hover:text-ouro">
             Montar orçamento <ArrowUpRight className="h-4 w-4" aria-hidden />
-          </Link>
+          </LinkWhatsapp>
         </div>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {SERVICOS.map((s, i) => {
@@ -163,8 +180,9 @@ export function ServicosJR() {
             const largo = i === SERVICOS.length - 1;
             return (
               <li key={s.id} className={`revelar ${LAYOUT[i]}`}>
-                <Link
+                <CartaoLink
                   href={s.href}
+                  texto={`Olá, Aplik Films! Quero saber sobre ${s.titulo.toLowerCase()}${s.destaque ? ` ${s.destaque}` : ""}.`}
                   className={`group relative flex h-full flex-col gap-4 ${largo ? "lg:flex-row lg:items-center lg:gap-8" : ""} overflow-hidden rounded-[22px] border border-linha/[0.1] bg-sup p-3 transition-[border-color,box-shadow,transform] duration-300 ease-saida hover:-translate-y-1 hover:border-ouro/60 hover:shadow-[0_30px_60px_-30px_rgba(225,9,20,.7)] cartao-tema`}
                 >
                   <div className={`relative overflow-hidden rounded-[16px] bg-[#050505] aspect-[1000/420] ${largo ? "lg:w-1/2 lg:shrink-0" : ""}`}>
@@ -208,7 +226,7 @@ export function ServicosJR() {
                       </div>
                     )}
                   </div>
-                </Link>
+                </CartaoLink>
               </li>
             );
           })}

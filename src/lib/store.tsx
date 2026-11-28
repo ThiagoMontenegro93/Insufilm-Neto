@@ -69,6 +69,19 @@ export function ConfigProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const salvo = ler<PlatformConfig | null>(CHAVE_CONFIG, null);
     if (salvo && salvo.versao === CONFIG_PADRAO.versao) setConfig(salvo);
+    else if (salvo && salvo.versao === 7) {
+      // v7 -> v8: mantém o que foi editado no Creator Hub, mas passa para o tema claro fixo
+      // e os contatos oficiais (WhatsApp, e-mail e Instagram).
+      const s = CONFIG_PADRAO.site;
+      const migrado: PlatformConfig = {
+        ...CONFIG_PADRAO,
+        ...salvo,
+        versao: CONFIG_PADRAO.versao,
+        site: { ...s, ...salvo.site, tema: s.tema, seletorTema: s.seletorTema, whatsappComercial: s.whatsappComercial, email: s.email, instagram: s.instagram },
+      };
+      setConfig(migrado);
+      gravar(CHAVE_CONFIG, migrado);
+    }
     setLogs(ler<LogAuditoria[]>(CHAVE_LOGS, []));
     setPronto(true);
   }, []);
@@ -85,7 +98,7 @@ export function ConfigProvider({ children }: { children: React.ReactNode }) {
         id: crypto.randomUUID(),
         acao: "CONFIG_PLATAFORMA_ALTERADA",
         descricao,
-        usuario: "super.admin@filmprotect.app",
+        usuario: "super.admin@aplikfilms",
         criadoEm: new Date().toISOString(),
         antes,
         depois,

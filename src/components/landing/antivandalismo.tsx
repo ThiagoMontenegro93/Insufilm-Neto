@@ -406,7 +406,9 @@ export function BeneficiosAntivandalismo() {
     <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-[20px] border border-linha/10 bg-linha/10 md:grid-cols-3">
       {BENEFICIOS_AV.map((b) => (
         <li key={b.titulo} className="flex flex-col gap-3 bg-sup p-6">
-          <b.icone className="h-6 w-6 text-ouro" strokeWidth={1.3} aria-hidden />
+          <span className="icone-marca grid h-12 w-12 place-items-center rounded-2xl">
+            <b.icone className="h-6 w-6" strokeWidth={1.6} aria-hidden />
+          </span>
           <h3 className="font-sans tracking-[-0.02em] text-[1.12rem] font-semibold leading-tight text-tx">{b.titulo}</h3>
           <p className="text-[13.5px] leading-relaxed text-tx3">{b.texto}</p>
         </li>
